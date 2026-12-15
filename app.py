@@ -16,7 +16,8 @@ st.set_page_config(
     initial_sidebar_state="expanded"
 )
 
-BASE_DIR = Path(r"C:\Users\ADMIN\Tourism_Experience_Analytics")
+# Relative project path - works locally and on Streamlit Cloud
+BASE_DIR = Path(__file__).resolve().parent
 MODEL_DIR = BASE_DIR / "models"
 DATA_DIR = BASE_DIR / "data"
 
@@ -200,8 +201,13 @@ def load_data():
 @st.cache_resource
 def load_models():
 
-    rating_model = joblib.load(MODEL_DIR / "rating_model.pkl")
-    visit_model = joblib.load(MODEL_DIR / "visit_mode_model.pkl")
+    rating_model = joblib.load(
+        MODEL_DIR / "rating_model_compressed.pkl"
+    )
+
+    visit_model = joblib.load(
+        MODEL_DIR / "visit_mode_model_compressed.pkl"
+    )
 
     return rating_model, visit_model
 
@@ -215,8 +221,7 @@ except Exception as e:
 
     st.error(f"Unable to load project files: {e}")
     st.info(
-        "Check that the data and models folders are inside "
-        "C:\\Users\\ADMIN\\Tourism_Experience_Analytics"
+        "Check that the data and models folders contain all required files."
     )
     st.stop()
 
@@ -319,9 +324,7 @@ if page == "Tourism Dashboard":
 
     st.markdown("---")
 
-    # -------------------------------------------------
     # EXECUTIVE SUMMARY
-    # -------------------------------------------------
 
     st.markdown("## Executive Summary")
 
@@ -347,9 +350,7 @@ if page == "Tourism Dashboard":
         unsafe_allow_html=True
     )
 
-    # -------------------------------------------------
     # FILTERS
-    # -------------------------------------------------
 
     st.markdown("### Explore the Data")
 
@@ -378,9 +379,7 @@ if page == "Tourism Dashboard":
 
     st.markdown("---")
 
-    # -------------------------------------------------
     # KPI CARDS
-    # -------------------------------------------------
 
     st.markdown("### Key Performance Indicators")
 
@@ -407,9 +406,7 @@ if page == "Tourism Dashboard":
         f"{filtered_data['AttractionId'].nunique():,}"
     )
 
-    # -------------------------------------------------
     # CHARTS
-    # -------------------------------------------------
 
     st.markdown("---")
     st.markdown("## Tourism Trends")
@@ -479,9 +476,7 @@ if page == "Tourism Dashboard":
     st.markdown("#### Top 10 Countries")
     st.bar_chart(country_data)
 
-    # -------------------------------------------------
     # DYNAMIC KEY INSIGHTS
-    # -------------------------------------------------
 
     st.markdown("---")
     st.markdown("## Key Business Insights")
@@ -539,9 +534,7 @@ if page == "Tourism Dashboard":
 
         st.info("No records available for the selected filters.")
 
-    # -------------------------------------------------
     # BUSINESS RECOMMENDATIONS
-    # -------------------------------------------------
 
     st.markdown("---")
     st.markdown("## Business Recommendations")
@@ -603,9 +596,7 @@ if page == "Tourism Dashboard":
 
         st.info("Select at least one year and one visit mode to see recommendations.")
 
-    # -------------------------------------------------
     # MODEL PERFORMANCE
-    # -------------------------------------------------
 
     st.markdown("---")
     st.markdown("## Machine Learning Model Performance")
@@ -648,9 +639,7 @@ if page == "Tourism Dashboard":
         "with transaction history."
     )
 
-    # -------------------------------------------------
     # DATA EXPLORER
-    # -------------------------------------------------
 
     st.markdown("---")
     st.markdown("## Tourism Data Explorer")
@@ -732,7 +721,6 @@ elif page == "Rating Prediction":
         try:
 
             prediction = rating_model.predict(input_data)[0]
-
             prediction = np.clip(prediction, 1, 5)
 
             st.markdown("### Prediction Result")
