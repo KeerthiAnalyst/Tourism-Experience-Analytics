@@ -160,32 +160,6 @@ Tourism-Experience-Analytics/
     └── user_item_matrix.pkl
 ```
 
-## Installation and Execution
-
-Clone the repository:
-
-```bash
-git clone https://github.com/YOUR_USERNAME/Tourism-Experience-Analytics.git
-```
-
-Navigate to the project folder:
-
-```bash
-cd Tourism-Experience-Analytics
-```
-
-Install dependencies:
-
-```bash
-pip install -r requirements.txt
-```
-
-Run the application:
-
-```bash
-streamlit run app.py
-```
-
 ## Key Learnings
 
 - Working with multiple interconnected datasets.
@@ -208,3 +182,6 @@ streamlit run app.py
 **Project Domain:** Tourism Analytics
 
 **Developed using:** Python, Machine Learning, Data Analytics and Streamlit.
+## 🚀 Live Demo
+
+**[Explore Tourism Experience Analytics](https://tourism-experience-analytics-hj6hbcsjsdtiolk7debvuv.streamlit.app/)**
